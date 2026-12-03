@@ -109,16 +109,17 @@
                   <p class="edition-sub">"구조방정식(SEM) &amp; 대용량 로컬 데이터 완벽 지원"</p>
                   <p style="font-size: 0.92rem; color: #334155; line-height: 1.7; margin-bottom: 16px;">
                     파이썬(Python &amp; PySide6) 기반 독립 실행 프로그램입니다. 인터넷 연결 없이 100% 로컬에서 동작하며,
-                    <strong>구조방정식(SEM)</strong>과 <strong>확인적 요인분석(CFA)</strong> 등 고급 학술 다변량 분석을 지원합니다.
+                    <strong>구조방정식(SEM)</strong>과 <strong>확인적 요인분석(CFA)</strong> 등 48개 분석(그래프 4종 포함)을 지원합니다.
                   </p>
                   <ul class="edition-features">
-                    <li>🏛️ <strong>SEM &amp; CFA</strong> 탑재 (lavaan 문법, CFI/TLI/RMSEA 산출)</li>
+                    <li>🏛️ <strong>SEM &amp; CFA 등 48개 분석</strong> (그래프 4종 포함)</li>
                     <li>📊 SPSS 스타일 데이터/변수 2분할 뷰</li>
                     <li>⚡ 50만 행 대용량 데이터 고속 처리</li>
-                    <li>🔒 완전 오프라인 · 로컬 데이터 보안</li>
+                    <li>🔒 완전 오프라인 · 65.1MB · MIT 라이선스</li>
                   </ul>
                 </div>
-                <a href="https://drive.google.com/uc?export=download&id=1f-fWtD4ULxo_d2GAoyp8J6VkKafvdGqu&confirm=t" class="edition-btn blue-btn">
+                <a href="https://drive.google.com/uc?export=download&id=1f-fWtD4ULxo_d2GAoyp8J6VkKafvdGqu&confirm=t"
+                  class="edition-btn blue-btn">
                   📥 Windows 설치 파일 다운로드 (v3.4)
                 </a>
                 <p style="margin: 8px 0 0 0; font-size: 0.8rem; color: #64748b; text-align: center;">
@@ -161,54 +162,82 @@
               <h2>⚖️ 에디션 비교</h2>
               <div class="underline"></div>
             </div>
+            <div
+              style="background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid #7c3aed; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.92rem; color: #4c1d95; line-height: 1.65;">
+              <strong>🔒 차세대 v4.x 비공개 개발 중 안내:</strong> 현재 Windows 설치형 <strong>v4.x</strong>(v4.9.0 기준 86개 분석 · 다음 판 88개
+              개발 중)는 <strong>비공개로 개발 진행 중</strong>입니다. 공개 배포 중인 v3.4 및 v2.2.1과의 주요 차이점을 아래 표에서 확인하실 수 있습니다.
+            </div>
             <div class="compare-scroll">
               <table class="s4sw-table">
                 <thead>
                   <tr>
-                    <th style="width: 22%;">구분</th>
-                    <th style="width: 39%; color: #1d4ed8;">💻 v3.4 Windows 설치형</th>
-                    <th style="width: 39%; color: #047857;">🌐 v2.2.1 Google Sheets</th>
+                    <th style="width: 16%;">구분</th>
+                    <th style="width: 26%; color: #1d4ed8;">💻 v3.4 Windows (공개)</th>
+                    <th style="width: 34%; color: #6d28d9;">🔒 v4.x Windows (비공개 개발 중)</th>
+                    <th style="width: 24%; color: #047857;">🌐 v2.2.1 Google Sheets (공개)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>구동 환경</strong></td>
-                    <td>Windows 10 / 11 (64bit) 로컬 PC</td>
-                    <td>웹 브라우저 (Chrome, Edge 등)</td>
+                    <td><strong>이용 조건 &amp; 상태</strong></td>
+                    <td>공개 배포 · <strong>MIT 라이선스</strong></td>
+                    <td><strong>비공개 개발 중</strong> · 무료 사용, 허락 없는 재배포·판매 금지</td>
+                    <td>공개 배포 · 무료 클라우드 템플릿</td>
                   </tr>
                   <tr>
-                    <td><strong>기반 기술</strong></td>
-                    <td>Python 3.12, PySide6 (Qt), semopy</td>
-                    <td>Google Apps Script (JavaScript)</td>
+                    <td><strong>구동 환경 &amp; 설치 폴더</strong></td>
+                    <td>Windows 10/11 (64bit)<br><span style="font-size:0.82rem; color:#64748b;">폴더:
+                        <code>Stat4SW-v3</code> · 65.1MB</span></td>
+                    <td>Windows 10/11 (64bit) · <strong>v3.4와 한 PC에 함께 설치 가능</strong><br><span
+                        style="font-size:0.82rem; color:#64748b;">폴더: <code>Stat4SW</code> · 74.2MB(v4.9.0)</span></td>
+                    <td>웹 브라우저 (Chrome, Edge 등)<br><span style="font-size:0.82rem; color:#64748b;">무설치 (시트 사본 생성 즉시
+                        실행)</span></td>
                   </tr>
                   <tr>
-                    <td><strong>설치 필요</strong></td>
-                    <td>설치 파일 실행 필요 (단일 설치 파일)</td>
-                    <td><strong>무설치</strong> (시트 사본 생성 즉시 실행)</td>
+                    <td><strong>분석 규모</strong></td>
+                    <td><strong>48개</strong> (그래프 4종 포함)</td>
+                    <td><strong>86개</strong> (v4.9.0) → <strong>88개</strong> (개발 중인 다음 판)<br><span
+                        style="font-size:0.82rem; color:#64748b;">그래프는 v3.4와 동일(산점도 읽는 법 포함)</span></td>
+                    <td>기초·비교·상관·회귀·신뢰도 등 주요 실무 통계</td>
                   </tr>
                   <tr>
-                    <td><strong>AI 자동 해석</strong></td>
-                    <td>❌ 미탑재 (통계 연산 엔진에 집중)</td>
-                    <td>✅ <strong>Gemini API 연동 자동 해석문</strong></td>
-                  </tr>
-                  <tr>
-                    <td><strong>고급 학술 분석</strong></td>
-                    <td>✅ <strong>SEM, CFA</strong>, 다층모형 지원</td>
+                    <td><strong>지원 / 신설 분석 분야</strong></td>
+                    <td>기술·검정·회귀·요인·<strong>SEM·CFA</strong>·다층 등</td>
+                    <td><strong>v3.4 + 대폭 확장:</strong><br><span
+                        style="font-size:0.84rem; color:#334155; line-height:1.55; display:inline-block;">• <strong>인과
+                          추론</strong>: 이중차이(2×2·다기간/이벤트 스터디·Callaway–Sant'Anna), 2SLS<br>• <strong>시계열·패널</strong>:
+                        탐색·계절분해·ETS·ARIMA·단절적 시계열·VAR·공적분 / 고정·확률·Hausman·Mundlak<br>• <strong>생존 확장·계열/궤적</strong>: Cox
+                        확장·경쟁위험(Fine–Gray)·반복사건·다상태 / 계열·궤적 집단·잠재전이<br>• <strong>회귀 확장·혼합·복합표본</strong>:
+                        포아송·음이항·영과잉·분위·GAM·다항로지스틱·강건/군집 표준오차 / 다층 로지스틱·포아송 / 가중치·층·집락<br>• <strong>ML·다중대체</strong>:
+                        PCA·라쏘/릿지/엘라스틱넷·랜덤포레스트·교차검증 / 결측 패턴·진단·결합 기술/회귀</span></td>
                     <td>t검정, ANOVA, 상관, 회귀, 신뢰도 등</td>
                   </tr>
                   <tr>
-                    <td><strong>데이터 수용량</strong></td>
-                    <td>수만 ~ <strong>50만 행</strong> 고속 처리</td>
-                    <td>권장 5,000 ~ 최대 5만 행</td>
+                    <td><strong>AI 자동 해석 &amp; 사용 편의</strong></td>
+                    <td>❌ 미탑재 (통계 연산 엔진에 집중)</td>
+                    <td>❌ <strong>미탑재 (완전 오프라인)</strong> · 대신 <strong>분석 방법 안내([분석 안내] 단추)·그림 읽는 법</strong>을 글로
+                      제공<br><span style="font-size:0.82rem; color:#64748b;">선택 도우미, 정답 자료 124개 설치 점검, 예제 하위메뉴 9개, 60초 이상
+                        시 소요 시간·가속 안내</span></td>
+                    <td>✅ <strong>Gemini API 연동 자동 해석문</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>데이터 다루기 &amp; 수용량</strong></td>
+                    <td>수만 ~ <strong>50만 행</strong> 고속 처리<br>(CSV, XLSX)</td>
+                    <td><strong>100만 행 CSV 시험 (열기 약 5초)</strong><br><span style="font-size:0.82rem; color:#64748b;">날짜
+                        변수(CSV 자동인식·계산·시간), <strong>DTA(.dta)</strong> 열기·저장, 구조 변환(넓은↔긴·덧붙이기·요약표·구간/상태 도구), 빠른 계산·계산 중
+                        취소·메모리 절감</span></td>
+                    <td>권장 5,000 ~ 최대 5만 행<br>(Google Sheets)</td>
                   </tr>
                   <tr>
                     <td><strong>인터넷 연결</strong></td>
+                    <td><strong>완전 불필요</strong> (100% 오프라인)</td>
                     <td><strong>완전 불필요</strong> (100% 오프라인)</td>
                     <td>인터넷 필수 (클라우드 기반)</td>
                   </tr>
                   <tr>
                     <td><strong>추천 사용자</strong></td>
-                    <td>논문 연구자, 석·박사생, 대용량 분석</td>
+                    <td>논문 연구자, SEM/CFA·대용량 즉시 활용</td>
+                    <td>고급 계량·종단·ML 연구 (비공개 개발 중)</td>
                     <td>사회복지관 실무자, 사업 평가 담당자</td>
                   </tr>
                 </tbody>
@@ -217,7 +246,7 @@
           </section>
 
           <!-- v3.4 상세 섹션 -->
-          <section id="v3" class="s4sw-detail">
+          <section id="v3" class="s4sw-detail detail-v3">
             <div class="section-title">
               <h2>💻 Stat4SW v3.4 상세 안내</h2>
               <div class="underline" style="background: #2563eb;"></div>
@@ -261,8 +290,10 @@
                 <div class="usage-steps"
                   style="background: #f1f5f9; padding: 22px; border-radius: 12px; margin-top: 20px; border: 1px solid #e2e8f0;">
                   <h4 style="margin-top: 0; margin-bottom: 14px; color: #0f172a;">💡 설치 및 실행 방법</h4>
-                  <div style="background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem; color: #9a3412; line-height: 1.65;">
-                    <strong>⚠️ v3.4 설치 안내 (필독):</strong> v3.4부터 설치 경로가 변경되었습니다. 기존 구버전이 설치된 PC에서는 <strong>반드시 이전 버전을 먼저 삭제한 후</strong> v3.4를 새로 설치해 주세요.
+                  <div
+                    style="background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #ea580c; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.9rem; color: #9a3412; line-height: 1.65;">
+                    <strong>⚠️ v3.4 설치 안내 (필독):</strong> v3.4부터 설치 경로가 변경되었습니다. 기존 구버전이 설치된 PC에서는 <strong>반드시 이전 버전을 먼저
+                      삭제한 후</strong> v3.4를 새로 설치해 주세요.
                   </div>
                   <ol style="margin: 0; padding-left: 20px; font-size: 0.92rem; color: #475569; line-height: 1.85;">
                     <li>기존 버전(v3.3 이하)이 설치되어 있다면 Windows [설정] → [앱] 또는 제어판에서 먼저 제거합니다.</li>
@@ -274,7 +305,8 @@
                 </div>
 
                 <div style="text-align: center; margin-top: 24px;">
-                  <a href="https://drive.google.com/uc?export=download&id=1f-fWtD4ULxo_d2GAoyp8J6VkKafvdGqu&confirm=t" class="s4sw-btn-primary">
+                  <a href="https://drive.google.com/uc?export=download&id=1f-fWtD4ULxo_d2GAoyp8J6VkKafvdGqu&confirm=t"
+                    class="s4sw-btn-primary">
                     📥 Windows 설치 파일 다운로드 (v3.4)
                   </a>
                 </div>
@@ -297,7 +329,7 @@
           </section>
 
           <!-- v2.2.1 상세 섹션 -->
-          <section id="v2" class="s4sw-detail" style="border-top: 3px solid #059669;">
+          <section id="v2" class="s4sw-detail detail-v2">
             <div class="section-title">
               <h2>🌐 Stat4SW v2.2.1 상세 안내</h2>
               <div class="underline" style="background: #059669;"></div>
@@ -411,7 +443,8 @@
                     <span class="v-pill blue">💻 최신 Windows 설치형 · Python 엔진</span>
                     <span class="v-date">2026.12</span>
                   </div>
-                  <p class="v-desc"><strong>설치 구조 개선 및 v3.4 업데이트:</strong> 설치 경로 변경에 따라 기존 버전(v3.3 이하) 삭제 후 재설치가 필요합니다.</p>
+                  <p class="v-desc"><strong>설치 구조 개선 및 v3.4 업데이트:</strong> 설치 경로 변경에 따라 기존 버전(v3.3 이하) 삭제 후 재설치가 필요합니다.
+                  </p>
                 </div>
               </div>
               <div class="v-entry">
@@ -789,7 +822,11 @@
             border-top: 4px solid #2563eb;
           }
 
-          .s4sw-detail:last-of-type {
+          .s4sw-detail.detail-v3 {
+            border-top: 4px solid #2563eb;
+          }
+
+          .s4sw-detail.detail-v2 {
             border-top: 4px solid #059669;
           }
 
