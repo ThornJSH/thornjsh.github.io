@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전화 언어회화 미니앱 제작 지침</title>
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 다크 모드 클래스 기반 설정 -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Pretendard / Inter 웹폰트 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    /* 부드러운 스크롤 및 기본 스타일 */
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Pretendard', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    /* 토스트 애니메이션 */
+    @keyframes slideUpFade {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 16px) scale(0.96);
+      }
+      15% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+      85% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -8px) scale(0.96);
+      }
+    }
+    .toast-animate {
+      animation: slideUpFade 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- 상단 고정 헤더 & 원클릭 복사 바 -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex flex-col gap-2.5">
+      <!-- 상단 타이틀 & 다크모드 토글 행 -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-xl shrink-0" aria-hidden="true">📱</span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            전화 언어회화 미니앱 제작 지침
+          </h1>
+        </div>
+        <!-- 라이트/다크 모드 전환 버튼 -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="화면 테마 전환"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition shrink-0"
+        >
+          <!-- 해 아이콘 (다크모드일 때 표시) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9H21M3 12h1m14.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- 달 아이콘 (라이트모드일 때 표시) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 크게 배치된 전체 지침 복사 버튼 -->
+      <button
+        id="copyBtnTop"
+        type="button"
+        class="w-full py-3.5 px-4 rounded-2xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white shadow-md shadow-indigo-500/20 dark:shadow-indigo-900/30 transition-all duration-150 cursor-pointer"
+      >
+        <svg id="copyIconTop" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnTextTop">전체 지침 복사하기</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="max-w-2xl mx-auto px-4 pt-5 pb-14">
+    <!-- 사용 안내 배너 -->
+    <div class="mb-4 p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900/60 flex items-start gap-2.5">
+      <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-xs sm:text-sm leading-relaxed text-indigo-900 dark:text-indigo-200">
+        위의 <strong>전체 지침 복사하기</strong> 버튼을 누른 뒤, 사용하시는 AI 채팅창에 그대로 붙여넣어 주세요. 아래 전문도 직접 선택해 복사할 수 있습니다.
+      </p>
+    </div>
+
+    <!-- 지침 전문 카드 -->
+    <section class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- 카드 상단 라벨 -->
+      <div class="px-5 py-3 bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          복사될 원문 전문
+        </span>
+        <span id="charCountBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+          계산 중...
+        </span>
+      </div>
+
+      <!-- 원문 표시 영역 (선택 및 복사 가능) -->
+      <div class="p-5 sm:p-6">
+        <pre id="guideText" class="whitespace-pre-wrap break-words font-sans text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 select-text">📱 전화 언어회화 미니앱 제작 지침
+
+나만의 [일본어 / 영어] 전화 회화 학습 미니앱과 매일 자동 전화 루틴을 아래 기준대로 만들어 줘.
+
+1.전화 발신 및 예약
+매일 [오전 9시]에 내 휴대폰 번호로 [10분] 동안 회화 연습 전화를 걸어 줘.
+부재중이거나 연결 오류로 통화가 성사되지 않으면 연속으로 다시 걸지 말고, 못 걸었다는 안내만 남긴 뒤 다음 예약 시각에 다시 진행해 줘.
+미니앱 안의 '지금 바로 전화' 버튼을 누르면 예약 시각과 별개로 즉시 연습 전화를 걸어 줘.
+
+2.통화 진행 규칙
+한국어와 학습 언어 모두 정중한 존댓말을 기본으로 차분하게 진행해 줘.
+내가 말할 때는 끝까지 듣고 절대 중간에 끼어들지 마.
+외국어는 천천히 또박또박 발음해 주고, 새 문장은 한 문장·한 문절씩 작게 끊어서 따라 말하게 한 뒤 전체 문장으로 이어 말해 보게 해 줘.
+통화 초반에는 반드시 직전 통화에서 배운 핵심 표현을 대화 속에서 먼저 써 보도록 질문하고, 기억하지 못하면 짧은 힌트를 줘서 다시 말해 보게 해 줘.
+워밍업이 끝나면 내가 설정에 적어 둔 '다음 통화 주제 메모'에 맞춰 새 표현 3~5개를 연습시켜 줘. 중간에 막히면 한국어로 뜻을 먼저 짚어 준 뒤 문장을 완성할 수 있게 도와줘.
+
+3.미니앱 화면 구성 (모바일 세로 화면 최적화, 라이트·다크 모드 지원)
+상단 고정 바:
+· 연속 학습 현황(출석) 표시
+· 튜터 목소리 선택(남·여 원어민 음성 최소 2종 이상)
+· 음성 재생 속도 선택(0.8x / 0.9x / 1.0x / 1.15x)
+· '지금 바로 전화' 버튼
+
+탭 1 · 통화 기록:
+· 최신 날짜가 맨 위에 오도록 날짜별 접이식 카드로 정리(최근 회차는 펼침, 이전 회차는 접힘)
+· 각 카드에 날짜, 통화 시간, 오늘의 주제, 잘한 점 피드백, 교정 전/후 비교 팁, 연습 문장 목록 포함
+· 각 문장은 원문, 읽기 표기, 한글 발음 병기, 한국어 뜻, 포인트 메모, 개별 음성 듣기 버튼으로 구성
+
+탭 2 · 복습 노트:
+· 지금까지 배운 모든 문장과 단어를 날짜 배지와 함께 한곳에 누적
+· '전체 / 미암기만 / 외움 완료' 필터 제공
+· '뜻 가리기' 토글과 문장별 '외움 완료' 체크박스 제공(체크 상태와 설정은 기기를 바꿔도 유지)
+· 각 항목에서도 바로 원어민 음성 듣기 가능
+
+탭 3 · 설정:
+· 매일 자동 전화 시각 선택 및 변경
+· 목표 통화 길이 선택(5분 / 10분 / 15분)
+· 다음 통화 주제 메모 입력란(저장 시 다음 통화 주제에 즉시 반영)
+
+4. 통화 종료 후 자동 업데이트
+통화가 끝나면 오늘 연습한 내용(통화 시간, 주제, 잘한 점, 교정 팁, 새 문장)을 즉시 날짜별 기록과 복습 노트에 추가해 줘.
+새로 추가된 모든 문장은 상단에서 고른 모든 튜터 목소리로 바로 들을 수 있도록 음성을 함께 연결해 줘.
+통화가 끝나면 채팅창에도 오늘 배운 핵심 표현(원문·한글 발음·뜻)과 잘한 점을 짧게 정리해 알려 줘.</pre>
+      </div>
+    </section>
+
+    <!-- 하단 보조 복사 버튼 -->
+    <div class="mt-5">
+      <button
+        id="copyBtnBottom"
+        type="button"
+        class="w-full py-3.5 px-4 rounded-2xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 active:scale-[0.98] shadow-sm transition-all duration-150 cursor-pointer"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyBtnTextBottom">전체 지침 복사하기</span>
+      </button>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="mt-8 text-center text-xs text-slate-400 dark:text-slate-500">
+      모바일 및 인앱 브라우저 환경에 최적화된 공유 페이지입니다.
+    </footer>
+  </main>
+
+  <!-- 복사 완료 토스트 알림 컨테이너 -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none hidden">
+    <div class="px-5 py-3 rounded-2xl bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 shadow-xl backdrop-blur-md flex items-center gap-2.5 whitespace-nowrap">
+      <span class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+      <span class="text-sm font-medium">AI 채팅창에 그대로 붙여넣어 주세요.</span>
+    </div>
+  </div>
+
+  <script>
+    // 요소 참조
+    const guideTextEl = document.getElementById('guideText');
+    const charCountBadge = document.getElementById('charCountBadge');
+    const copyBtnTop = document.getElementById('copyBtnTop');
+    const copyBtnTextTop = document.getElementById('copyBtnTextTop');
+    const copyBtnBottom = document.getElementById('copyBtnBottom');
+    const copyBtnTextBottom = document.getElementById('copyBtnTextBottom');
+    const toastContainer = document.getElementById('toastContainer');
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+
+    let resetTimer = null;
+    let toastTimer = null;
+
+    // 1. 글자 수 표시 초기화
+    function updateCharCount() {
+      const text = guideTextEl.textContent || '';
+      charCountBadge.textContent = `약 ${text.length.toLocaleString()}자`;
+    }
+
+    // 2. 다크 모드 / 라이트 모드 초기화 및 전환
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    // 저장된 테마 또는 시스템 테마 적용
+    try {
+      const savedTheme = localStorage.getItem('guide_page_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      }
+    } catch (e) {
+      // localStorage 접근이 제한된 환경에서도 기본 테마 유지
+      applyTheme('light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.contains('dark');
+      const nextTheme = isDark ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem('guide_page_theme', nextTheme);
+      } catch (e) {
+        // 무시
+      }
+    });
+
+    // 3. 구형 및 인앱 브라우저 호환 fallback 복사 함수
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+
+      // iOS Safari 대응 선택 로직
+      const range = document.createRange();
+      range.selectNodeContents(textarea);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      textarea.setSelectionRange(0, text.length);
+
+      let succeeded = false;
+      try {
+        succeeded = document.execCommand('copy');
+      } catch (err) {
+        succeeded = false;
+      }
+
+      document.body.removeChild(textarea);
+      selection.removeAllRanges();
+      return succeeded;
+    }
+
+    // 4. 복사 성공 UI 피드백 (버튼 문구 + 토스트)
+    function showCopySuccess() {
+      copyBtnTextTop.textContent = '복사되었습니다! ✓';
+      copyBtnTextBottom.textContent = '복사되었습니다! ✓';
+
+      copyBtnTop.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+      copyBtnTop.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+
+      // 토스트 애니메이션 재실행
+      toastContainer.classList.remove('hidden', 'toast-animate');
+      void toastContainer.offsetWidth; // reflow 강제
+      toastContainer.classList.add('toast-animate');
+
+      clearTimeout(resetTimer);
+      clearTimeout(toastTimer);
+
+      resetTimer = setTimeout(() => {
+        copyBtnTextTop.textContent = '전체 지침 복사하기';
+        copyBtnTextBottom.textContent = '전체 지침 복사하기';
+        copyBtnTop.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        copyBtnTop.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+      }, 2200);
+
+      toastTimer = setTimeout(() => {
+        toastContainer.classList.add('hidden');
+        toastContainer.classList.remove('toast-animate');
+      }, 2650);
+    }
+
+    // 5. 통합 복사 핸들러 (navigator.clipboard 우선 -> fallback)
+    async function handleCopy() {
+      const textToCopy = guideTextEl.textContent;
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          copied = true;
+        } catch (err) {
+          copied = fallbackCopyText(textToCopy);
+        }
+      } else {
+        copied = fallbackCopyText(textToCopy);
+      }
+
+      if (copied) {
+        showCopySuccess();
+      } else {
+        // 복사가 끝내 차단된 극단적 인앱 환경 안내 (토스트 재활용)
+        toastContainer.querySelector('span:last-child').textContent = '아래 원문을 길게 눌러 복사해 주세요.';
+        toastContainer.classList.remove('hidden', 'toast-animate');
+        void toastContainer.offsetWidth;
+        toastContainer.classList.add('toast-animate');
+      }
+    }
+
+    copyBtnTop.addEventListener('click', handleCopy);
+    copyBtnBottom.addEventListener('click', handleCopy);
+
+    // 초기화 실행
+    updateCharCount();
+  </script>
+</body>
+</html>
