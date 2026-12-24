@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스마트폰 도우미 "제비" (SWallow) : Smart Welfare Tech</title>
+  <meta name="description"
+    content="말로 부탁하면 스마트폰을 대신 눌러 주고, 배우고 싶을 때는 누를 곳을 테두리로 짚어 주는 실험용 안드로이드 앱 제비(SWallow) 소개 및 GitHub 소스 안내입니다.">
+  <link rel="canonical" href="https://thornjsh.github.io/ai-swallow.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://thornjsh.github.io/ai-swallow.html">
+  <meta property="og:title" content="스마트폰 도우미 &quot;제비&quot; (SWallow) : Smart Welfare Tech">
+  <meta property="og:description"
+    content="말로 부탁하면 휴대폰을 대신 눌러 주고, 배우고 싶을 때는 누를 곳을 짚어 주는 Gemini Live API 기반 실험용 안드로이드 앱 제비(SWallow) 소개입니다.">
+  <meta property="og:image" content="https://thornjsh.github.io/images/swallow_preview.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="스마트폰 도우미 &quot;제비&quot; (SWallow) : Smart Welfare Tech">
+  <meta name="twitter:description"
+    content="말로 부탁하면 휴대폰을 대신 눌러 주고, 배우고 싶을 때는 누를 곳을 짚어 주는 실험용 안드로이드 앱 제비(SWallow) GitHub 프로젝트 안내.">
+  <meta name="twitter:image" content="https://thornjsh.github.io/images/swallow_preview.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "스마트폰 도우미 \"제비\" (SWallow)",
+    "url": "https://thornjsh.github.io/ai-swallow.html",
+    "description": "말로 부탁하면 휴대폰을 대신 눌러 주고, 배우고 싶을 때는 누를 곳을 짚어 주는 실험용 안드로이드 앱 제비(SWallow) 소개 및 GitHub 소스 안내.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Smart Welfare Tech",
+      "url": "https://thornjsh.github.io/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+  <div id="header"></div>
+
+  <section class="page-header">
+    <div class="overlay"></div>
+    <div class="header-content">
+      <h1 id="dynamic-title">스마트폰 도우미 "제비"</h1>
+      <div class="title-underline"></div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="layout-wrapper">
+
+      <div class="container" id="page-body">
+        <!--CONTENT_START-->
+        <div class="swallow-container">
+
+          <!-- Hero Section -->
+          <section class="sw-hero">
+            <div class="sw-hero-text">
+              <div class="sw-badge">Android Helper · Source Only (MIT) · v0.8.0</div>
+              <h2>제비 (SWallow)</h2>
+              <p class="sw-tagline">"말로 부탁하면 대신 눌러 주고, 배우고 싶을 때는 누를 곳을 짚어 줍니다"</p>
+              <p class="sw-desc">
+                <strong>제비(SWallow)</strong>는 스마트폰 사용이 어려운 분 곁에서 "여기를 눌러 보세요" 하고 알려 주는 도우미를 떠올리며 만든
+                실험용 안드로이드 앱입니다.<br>
+                오픈소스 <strong>Joyride</strong>를 수정해 사용자 본인의 <strong>Gemini Live API</strong> 키로 동작하도록 만들었으며,
+                <strong>소스 코드만 GitHub에 공개</strong>합니다(별도 APK 미배포).
+              </p>
+              <div class="sw-cta-row">
+                <a href="https://github.com/ThornJSH/swallow-android" target="_blank" class="sw-btn-primary">
+                  <span>💻</span> GitHub 저장소 바로가기
+                </a>
+                <a href="#build-guide" class="sw-btn-outline">
+                  <span>🛠️</span> 직접 빌드·설치 안내
+                </a>
+                <a href="#caution" class="sw-btn-warn">
+                  <span>⚠️</span> 먼저 읽을 안전 안내
+                </a>
+              </div>
+            </div>
+
+            <div class="sw-hero-visual">
+              <div class="sw-char-card">
+                <img src="images/swallow.png" alt="동글동글한 제비(SWallow) 캐릭터 일러스트">
+                <p class="sw-char-caption">
+                  <strong>제비 (SWallow)</strong><br>
+                  <span>Android 13+ · Kotlin · Gemini Live API</span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Caution Banner -->
+          <section id="caution" class="sw-caution-box">
+            <h3>⚠️ 먼저 읽어 주세요 (실험용 앱 · 필수 안전 안내)</h3>
+            <p class="sw-caution-lead">
+              제비는 휴대폰 화면을 읽고 대신 누르는 <strong>시험용 앱</strong>이며 완성된 서비스가 아닙니다. 아래 조건을 확인하신 뒤 활용해 주세요.
+            </p>
+            <ul class="sw-caution-list">
+              <li><strong>설치 파일(APK)은 어디에도 배포하지 않습니다.</strong> 누가 제비라며 설치 파일이나 링크를 보내면 가짜이거나 보이스피싱이므로 절대 설치하지 마세요.</li>
+              <li><strong>보안 기능을 끄지 마세요.</strong> 휴대폰이 설치를 막으면 그대로 멈추세요.</li>
+              <li><strong>켜 둔 동안 화면·목소리·알림이 Google로 전송됩니다.</strong> 화면 사진(약 1초에 1장), 마이크 소리, 화면 알림이 전송되며, 무료 API 키 사용 시 Google이 제품 개선에 쓰고 사람이 검토할 수 있습니다.</li>
+              <li><strong>은행·결제·비밀번호·타인 개인정보에는 쓰지 마세요.</strong> 민감 화면 자동 정지 기능이 있으나 그림 속 번호나 일부 앱은 놓칠 수 있습니다.</li>
+              <li><strong>오작동 가능성이 있으므로 자리를 비우지 마세요.</strong> 되돌릴 수 없는 일은 맡기지 말고, 타인 기기에 함부로 설치하지 마세요.</li>
+              <li><strong>만 18세 이상 및 본인 API 키 필수:</strong> Gemini API 약관에 따라 만 18세 이상만 사용할 수 있으며 유료 키 사용 시 요금이 발생합니다.</li>
+            </ul>
+          </section>
+
+          <!-- Modes & Preview Section -->
+          <section class="sw-section">
+            <div class="section-title">
+              <h2>두 가지 핵심 동작 모드</h2>
+              <div class="underline"></div>
+              <p style="margin-top: 10px; color: #64748b; font-size: 0.95rem;">
+                첫 화면의 <strong>대신 눌러 주기 / 배우기</strong> 선택 또는 화면 위 제비 메뉴로 언제든 전환할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="sw-modes-layout">
+              <div class="sw-modes-cards">
+                <div class="sw-mode-card mode-act">
+                  <div class="sw-mode-tag blue">모드 1 · 대신 눌러 주기</div>
+                  <h3>🗣️ 말하면 제비가 대신 실행</h3>
+                  <p>
+                    "유튜브에서 트로트 검색해 줘", "내일 아침 7시 반에 깨워 줘"처럼 일상 말로 부탁하면
+                    버튼 글자를 찾아 누르거나(최대 6개 동작 연속 연결), 손전등·알람·길 찾기 등을 바로 실행합니다.
+                  </p>
+                </div>
+
+                <div class="sw-mode-card mode-learn">
+                  <div class="sw-mode-tag amber">모드 2 · 배우기 (0.7.0~)</div>
+                  <h3>🎓 학사모 쓴 제비가 위치만 안내</h3>
+                  <p>
+                    "글자 크게 하는 법 알려 줘"라고 물으면 누를 곳에 굵은 테두리를 그리고 옆에 앉아 가리킵니다.
+                    <strong>배우는 동안 제비는 누르거나 입력하지 못하도록 앱이 차단</strong>하며, 사용자가 직접 누르면 화면 변화를 보고 다음 단계를 짚어 줍니다.
+                  </p>
+                </div>
+
+                <div class="sw-color-legend">
+                  <span class="legend-item"><span class="dot blue"></span> <strong>파란 테두리:</strong> 일반 안내 위치</span>
+                  <span class="legend-item"><span class="dot orange"></span> <strong>주황색 테두리:</strong> 전송·결제·삭제 등 조심할 버튼</span>
+                </div>
+              </div>
+
+              <div class="sw-preview-wrap">
+                <a href="images/swallow_preview.png" target="_blank" title="클릭하여 원본 크기로 보기">
+                  <img src="images/swallow_preview.png" alt="제비(SWallow) 0.7.0 배우기 모드 실행 화면 — 파란색 및 주황색 테두리 안내">
+                </a>
+                <p>🔍 제비 실행 화면 (누를 곳은 파란 테두리, 주의할 버튼은 주황색 테두리 · 클릭 시 확대)</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Core Features Grid -->
+          <section class="sw-section">
+            <div class="section-title">
+              <h2>주요 기능 및 안전장치 (v0.8.0 기준)</h2>
+              <div class="underline"></div>
+            </div>
+
+            <div class="sw-feature-grid">
+              <div class="sw-feature-card">
+                <div class="sw-icon">🛡️</div>
+                <h4>조심할 버튼 사전 확인</h4>
+                <p>보내기, 결제, 삭제, 동의, 확인 버튼 앞에서는 화면에 확인 창을 띄워 사용자가 직접 눌러야만 진행합니다.</p>
+              </div>
+
+              <div class="sw-feature-card">
+                <div class="sw-icon">🏦</div>
+                <h4>민감 화면 자동 정지</h4>
+                <p>은행·카드·증권 앱이나 계좌·카드·주민등록번호 화면, 비밀번호 입력 칸에서는 화면·소리 전송과 조작을 멈춥니다.</p>
+              </div>
+
+              <div class="sw-feature-card">
+                <div class="sw-icon">⚡</div>
+                <h4>바로 실행 명령 지원</h4>
+                <p>손전등, 소리 크기, 알람·타이머, 카메라, 와이파이·블루투스 설정, 전화번호 입력, 길 찾기, 음악 제어는 안드로이드에 직접 전달합니다.</p>
+              </div>
+
+              <div class="sw-feature-card">
+                <div class="sw-icon">🎧</div>
+                <h4>음성 답 선택 · 블루투스 지원</h4>
+                <p>'필요할 때만 말하기', '항상 말하기', '글자로만'을 고를 수 있고 블루투스·유선 이어폰 출력과 한도 초과 시 모델 자동 전환을 지원합니다.</p>
+              </div>
+
+              <div class="sw-feature-card">
+                <div class="sw-icon">🎛️</div>
+                <h4>플로팅 제어 · 사용량 및 기록</h4>
+                <p>화면의 제비를 끌어 옮기거나 눌러 일시정지·동작 중지·화면 그림 지우기를 실행하고, 사용량과 로컬 실행 기록을 확인할 수 있습니다.</p>
+              </div>
+
+              <div class="sw-feature-card">
+                <div class="sw-icon">🧠</div>
+                <h4>원칙 기반 자율 판단 (0.8.0)</h4>
+                <p>화면에서 직접 읽고 목표를 끝까지 확인하며, 뜻이나 상황이 애매할 때는 짐작하지 않고 사용자에게 선택지를 물어봅니다.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Test Transparency Table -->
+          <section class="sw-section">
+            <div class="section-title">
+              <h2>어디까지 시험했나요?</h2>
+              <div class="underline"></div>
+            </div>
+
+            <div class="sw-table-wrap">
+              <table class="sw-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50%;">확인한 것</th>
+                    <th style="width: 50%;">아직 확인하지 못한 것</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0.4.0까지의 누르기·입력·블루투스 소리는 제작자의 휴대폰에서 직접 시험</td>
+                    <td>다른 다양한 안드로이드 기종에서의 호환성</td>
+                  </tr>
+                  <tr>
+                    <td>0.5.0~0.8.0의 메뉴·민감정보 막기·배우기 모드는 가상 휴대폰과 가짜 Gemini로 시험</td>
+                    <td>실제 Gemini가 카카오톡 등 서드파티 앱을 얼마나 잘 안내하는지, 실제 은행 앱 차단 여부</td>
+                  </tr>
+                  <tr>
+                    <td>제비의 답이 짧은 글자로도 화면에 표시됨</td>
+                    <td>글자로 부탁하는 입력 칸 미구현, 토크백(TalkBack)과의 병행 사용 미시험</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Build Guide Section -->
+          <section id="build-guide" class="sw-build-box">
+            <div class="section-title" style="margin-bottom: 28px;">
+              <h2>직접 만들어 써 보기 (소스만 공개)</h2>
+              <div class="underline"></div>
+              <p style="margin-top: 10px; color: #64748b; font-size: 0.95rem;">
+                접근성 권한이 필요하므로 평소 사용하는 휴대폰보다 <strong>시험용 휴대폰</strong>이나 <strong>PC 가상 휴대폰</strong>에서 먼저 확인하는 것을 권장합니다.
+              </p>
+            </div>
+
+            <div class="sw-steps">
+              <div class="sw-step">
+                <div class="sw-step-num">1</div>
+                <div>
+                  <strong>Android Studio 설치</strong>
+                  <p>PC에 Android Studio (<strong>Quail 4, 2026.1.4 이상</strong>)를 설치합니다. Windows 사용자명이 한글인 경우 SDK 경로를 영문 경로(예: <code>C:\Android\Sdk</code>)로 지정하세요.</p>
+                </div>
+              </div>
+              <div class="sw-step">
+                <div class="sw-step-num">2</div>
+                <div>
+                  <strong>GitHub 저장소 소스 내려받기</strong>
+                  <p><a href="https://github.com/ThornJSH/swallow-android" target="_blank">ThornJSH/swallow-android</a>에서 소스를 받아 <code>C:\SWallow</code> 같은 영문 경로에 압축을 풉니다.</p>
+                </div>
+              </div>
+              <div class="sw-step">
+                <div class="sw-step-num">3</div>
+                <div>
+                  <strong>프로젝트 열기 및 빌드 확인</strong>
+                  <p>Android Studio에서 프로젝트를 열고 Gradle 동기화가 완료되면 앱을 빌드합니다. 터미널에서는 JDK 21과 Android SDK 37 기준으로 <code>./gradlew assembleDebug</code>로 빌드할 수 있습니다.</p>
+                </div>
+              </div>
+              <div class="sw-step">
+                <div class="sw-step-num">4</div>
+                <div>
+                  <strong>안드로이드 13 이상 기기에 설치</strong>
+                  <p>안드로이드 13 이상 휴대폰(또는 에뮬레이터)에 설치합니다. 최신 기기의 보안 기능이 설치를 차단할 경우 끄지 말고 중단해 주세요.</p>
+                </div>
+              </div>
+              <div class="sw-step">
+                <div class="sw-step-num">5</div>
+                <div>
+                  <strong>Gemini API 키 입력 및 접근성 설정</strong>
+                  <p>본인의 Gemini API 키를 입력하고 접근성 권한을 켭니다. 사용을 마친 뒤에는 접근성과 USB 디버깅을 다시 끄는 것을 권장합니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sw-docs-links">
+              <h4>📚 GitHub 저장소 상세 문서 바로가기</h4>
+              <div class="sw-doc-pills">
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/README.md" target="_blank">📄 README.md</a>
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/docs/%EB%A7%8C%EB%93%A4%EA%B8%B0%EC%99%80%EC%84%A4%EC%B9%98.md" target="_blank">🛠️ 만들기와 설치 안내</a>
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/docs/%EC%82%AC%EC%9A%A9%EC%95%88%EB%82%B4.md" target="_blank">📖 사용 안내</a>
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/docs/%EC%8B%9C%ED%97%98%EA%B8%B0%EB%A1%9D.md" target="_blank">🧪 시험 기록</a>
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/docs/%EA%B0%9C%EB%B0%9C%EC%95%88%EB%82%B4.md" target="_blank">⚙️ 개발 안내</a>
+                <a href="https://github.com/ThornJSH/swallow-android/blob/main/CHANGELOG.md" target="_blank">📜 CHANGELOG</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bottom Footer CTA -->
+          <div class="sw-bottom-cta">
+            <h3>출처 및 라이선스 (MIT License)</h3>
+            <p>
+              원작 <strong>Joyride</strong> (Copyright © 2026 Thomas Dimson and contributors, fun.inc)를 기반으로 수정·확장한 개인 실험 프로젝트입니다.<br>
+              fun.inc, Google, OpenAI와 무관하며, 자유롭게 소스를 살펴보고 고쳐 쓰실 수 있습니다.
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <a href="https://github.com/ThornJSH/swallow-android" target="_blank" class="sw-btn-primary">
+                <span>💻</span> GitHub에서 소스 보기
+              </a>
+              <a href="#" onclick="window.navigateToPage('With AI'); return false;" class="sw-btn-outline">
+                <span>🤖</span> With AI 전체 도구 보기
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <style>
+          .swallow-container {
+            color: #1e293b;
+            line-height: 1.75;
+            animation: swFadeIn 0.6s ease-out;
+          }
+
+          @keyframes swFadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+
+          .sw-hero {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 36px;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 20px;
+            padding: 42px 36px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
+          }
+
+          .sw-badge {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+          }
+
+          .sw-hero-text h2 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            color: #0f172a;
+          }
+
+          .sw-tagline {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin: 0 0 16px 0;
+          }
+
+          .sw-desc {
+            font-size: 1rem;
+            color: #334155;
+            margin: 0 0 26px 0;
+          }
+
+          .sw-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+          }
+
+          .sw-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f172a;
+            color: #fff !important;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+          }
+
+          .sw-btn-primary:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+          }
+
+          .sw-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: #0284c7 !important;
+            border: 1.5px solid #0284c7;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+          }
+
+          .sw-btn-outline:hover {
+            background: #f0f9ff;
+            transform: translateY(-2px);
+          }
+
+          .sw-btn-warn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff7ed;
+            color: #c2410c !important;
+            border: 1.5px solid #fdba74;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.2s;
+          }
+
+          .sw-btn-warn:hover {
+            background: #ffedd5;
+            transform: translateY(-2px);
+          }
+
+          .sw-char-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 26px 20px;
+            text-align: center;
+            border: 1px solid #e0f2fe;
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+          }
+
+          .sw-char-card img {
+            width: 160px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto 14px auto;
+          }
+
+          .sw-char-caption {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #0f172a;
+          }
+
+          .sw-char-caption span {
+            font-size: 0.84rem;
+            color: #64748b;
+          }
+
+          .sw-caution-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 5px solid #dc2626;
+            border-radius: 14px;
+            padding: 26px 28px;
+            margin-bottom: 50px;
+          }
+
+          .sw-caution-box h3 {
+            margin: 0 0 10px 0;
+            color: #991b1b;
+            font-size: 1.25rem;
+          }
+
+          .sw-caution-lead {
+            margin: 0 0 12px 0;
+            color: #7f1d1d;
+            font-size: 0.96rem;
+          }
+
+          .sw-caution-list {
+            margin: 0;
+            padding-left: 20px;
+            color: #7f1d1d;
+            font-size: 0.92rem;
+            line-height: 1.85;
+          }
+
+          .sw-section {
+            margin-bottom: 55px;
+          }
+
+          .section-title {
+            text-align: center;
+            margin-bottom: 34px;
+          }
+
+          .section-title h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 10px;
+          }
+
+          .section-title .underline {
+            width: 60px;
+            height: 4px;
+            background: #0284c7;
+            margin: 0 auto;
+            border-radius: 2px;
+          }
+
+          .sw-modes-layout {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            align-items: center;
+          }
+
+          .sw-modes-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+          }
+
+          .sw-mode-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+          }
+
+          .sw-mode-card.mode-act { border-left: 4px solid #2563eb; }
+          .sw-mode-card.mode-learn { border-left: 4px solid #f59e0b; }
+
+          .sw-mode-tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+          }
+
+          .sw-mode-tag.blue { background: #dbeafe; color: #1d4ed8; }
+          .sw-mode-tag.amber { background: #fef3c7; color: #b45309; }
+
+          .sw-mode-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.15rem;
+            color: #0f172a;
+          }
+
+          .sw-mode-card p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: #475569;
+          }
+
+          .sw-color-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            color: #334155;
+          }
+
+          .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+          }
+
+          .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+          }
+
+          .dot.blue { background: #2563eb; }
+          .dot.orange { background: #f97316; }
+
+          .sw-preview-wrap {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+          }
+
+          .sw-preview-wrap img {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+          }
+
+          .sw-preview-wrap p {
+            margin: 12px 0 0 0;
+            font-size: 0.84rem;
+            color: #64748b;
+          }
+
+          .sw-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+          }
+
+          .sw-feature-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s, border-color 0.2s;
+          }
+
+          .sw-feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #0284c7;
+          }
+
+          .sw-icon {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+          }
+
+          .sw-feature-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.02rem;
+            color: #0f172a;
+          }
+
+          .sw-feature-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #475569;
+          }
+
+          .sw-table-wrap {
+            overflow-x: auto;
+          }
+
+          .sw-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+          }
+
+          .sw-table th, .sw-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+          }
+
+          .sw-table th {
+            background: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+          }
+
+          .sw-build-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 34px 30px;
+            margin-bottom: 45px;
+          }
+
+          .sw-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 28px;
+          }
+
+          .sw-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 20px;
+          }
+
+          .sw-step-num {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #0284c7;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+          }
+
+          .sw-step strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #0f172a;
+          }
+
+          .sw-step p {
+            margin: 0;
+            font-size: 0.92rem;
+            color: #475569;
+          }
+
+          .sw-docs-links {
+            border-top: 1px solid #cbd5e1;
+            padding-top: 22px;
+          }
+
+          .sw-docs-links h4 {
+            margin: 0 0 12px 0;
+            font-size: 1rem;
+            color: #0f172a;
+          }
+
+          .sw-doc-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+          }
+
+          .sw-doc-pills a {
+            display: inline-block;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #0f172a;
+            text-decoration: none;
+            transition: all 0.2s;
+          }
+
+          .sw-doc-pills a:hover {
+            border-color: #0284c7;
+            color: #0284c7;
+            background: #f0f9ff;
+          }
+
+          .sw-bottom-cta {
+            text-align: center;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 32px 24px;
+          }
+
+          .sw-bottom-cta h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.35rem;
+            color: #0f172a;
+          }
+
+          .sw-bottom-cta p {
+            margin: 0 0 22px 0;
+            font-size: 0.93rem;
+            color: #64748b;
+          }
+
+          @media (max-width: 900px) {
+            .sw-hero, .sw-modes-layout {
+              grid-template-columns: 1fr;
+            }
+            .sw-hero {
+              padding: 30px 22px;
+            }
+            .sw-build-box {
+              padding: 24px 18px;
+            }
+          }
+        </style>
+        <!--CONTENT_END-->
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
